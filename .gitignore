@@ -1,0 +1,5 @@
+node_modules/
+.omo/evidence/
+qa/.omo/
+*.log
+.DS_Store

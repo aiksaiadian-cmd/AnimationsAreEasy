@@ -1,0 +1,241 @@
+{
+  "schema_version": 2,
+  "active_work_id": "css-animations-library-8a4400e3",
+  "works": {
+    "css-animations-library-8a4400e3": {
+      "work_id": "css-animations-library-8a4400e3",
+      "active_plan": "/home/aik/css-animations/.omo/plans/css-animations-library.md",
+      "plan_name": "css-animations-library",
+      "status": "completed",
+      "started_at": "2026-06-06T17:48:06.281Z",
+      "updated_at": "2026-06-06T18:50:50.614Z",
+      "session_ids": [
+        "opencode:ses_16219c82affePp5MLN3tILdA7d"
+      ],
+      "session_origins": {
+        "opencode:ses_16219c82affePp5MLN3tILdA7d": "direct"
+      },
+      "agent": "atlas",
+      "task_sessions": {
+        "todo:1": {
+          "task_key": "todo:1",
+          "task_label": "1",
+          "task_title": "**Create `index.html` skeleton**",
+          "session_id": "opencode:ses_161f255ddffe9jAMxL3KYFcW7h",
+          "agent": "general",
+          "updated_at": "2026-06-06T17:49:56.895Z",
+          "started_at": "2026-06-06T17:49:37.766Z",
+          "status": "completed",
+          "ended_at": "2026-06-06T17:49:56.894Z",
+          "elapsed_ms": 19128
+        },
+        "todo:2": {
+          "task_key": "todo:2",
+          "task_label": "2",
+          "task_title": "**Create `styles.css` base**",
+          "session_id": "opencode:ses_161f1542effeILaKJ8Fpf4hCin",
+          "agent": "Sisyphus-Junior",
+          "category": "visual-engineering",
+          "updated_at": "2026-06-06T17:51:17.220Z",
+          "started_at": "2026-06-06T17:51:07.059Z",
+          "status": "completed",
+          "ended_at": "2026-06-06T17:51:17.219Z",
+          "elapsed_ms": 10160
+        },
+        "todo:3": {
+          "task_key": "todo:3",
+          "task_label": "3",
+          "task_title": "**Cursor Drag animation**",
+          "session_id": "opencode:ses_161f03040ffeZ19UOBjAj9Vgfd",
+          "agent": "Sisyphus-Junior",
+          "category": "visual-engineering",
+          "updated_at": "2026-06-06T17:52:16.775Z",
+          "started_at": "2026-06-06T17:52:06.136Z",
+          "status": "completed",
+          "ended_at": "2026-06-06T17:52:16.775Z",
+          "elapsed_ms": 10639
+        },
+        "todo:10": {
+          "task_key": "todo:10",
+          "task_label": "10",
+          "task_title": "**Typing Effect animation**",
+          "session_id": "opencode:ses_161ee336affeIEz1s6EK1fwLEu",
+          "agent": "Sisyphus-Junior",
+          "category": "visual-engineering",
+          "updated_at": "2026-06-06T17:54:37.210Z",
+          "started_at": "2026-06-06T17:54:23.360Z",
+          "status": "completed",
+          "ended_at": "2026-06-06T17:54:37.210Z",
+          "elapsed_ms": 13850
+        },
+        "todo:16": {
+          "task_key": "todo:16",
+          "task_label": "16",
+          "task_title": "**Intersection Observer for mobile scroll-into-view trigger**",
+          "session_id": "opencode:ses_161ec4d05ffeC3MnWAGywo1QbZ",
+          "agent": "Sisyphus-Junior",
+          "category": "unspecified-high",
+          "updated_at": "2026-06-06T17:57:33.443Z",
+          "started_at": "2026-06-06T17:57:17.083Z",
+          "status": "completed",
+          "ended_at": "2026-06-06T17:57:33.443Z",
+          "elapsed_ms": 16360
+        },
+        "todo:17": {
+          "task_key": "todo:17",
+          "task_label": "17",
+          "task_title": "**Accessibility: reduced-motion + focus-visible**",
+          "session_id": "opencode:ses_161ea76ebffeEs1PFTcmLjSZdH",
+          "agent": "Sisyphus-Junior",
+          "category": "unspecified-high",
+          "updated_at": "2026-06-06T18:00:13.931Z",
+          "started_at": "2026-06-06T17:59:58.113Z",
+          "status": "completed",
+          "ended_at": "2026-06-06T18:00:13.931Z",
+          "elapsed_ms": 15818
+        },
+        "todo:18": {
+          "task_key": "todo:18",
+          "task_label": "18",
+          "task_title": "**Footer polish + final cross-check**",
+          "session_id": "opencode:ses_161e780eaffemDc3a18jcKqSVC",
+          "agent": "Sisyphus-Junior",
+          "category": "visual-engineering",
+          "updated_at": "2026-06-06T18:01:49.722Z",
+          "started_at": "2026-06-06T18:01:41.580Z",
+          "status": "completed",
+          "ended_at": "2026-06-06T18:01:49.722Z",
+          "elapsed_ms": 8142
+        },
+        "final-wave:f1": {
+          "task_key": "final-wave:f1",
+          "task_label": "F1",
+          "task_title": "**Plan Compliance Audit — `oracle`**",
+          "session_id": "opencode:ses_161e6a87dffeWqk80DIT6teio3",
+          "agent": "oracle",
+          "updated_at": "2026-06-06T18:22:43.414Z",
+          "started_at": "2026-06-06T18:22:43.414Z",
+          "status": "running"
+        }
+      },
+      "ended_at": "2026-06-06T18:50:50.614Z",
+      "elapsed_ms": 3764333
+    }
+  },
+  "active_plan": "/home/aik/css-animations/.omo/plans/css-animations-library.md",
+  "started_at": "2026-06-06T17:48:06.281Z",
+  "status": "completed",
+  "updated_at": "2026-06-06T18:50:50.614Z",
+  "session_ids": [
+    "opencode:ses_16219c82affePp5MLN3tILdA7d"
+  ],
+  "session_origins": {
+    "opencode:ses_16219c82affePp5MLN3tILdA7d": "direct"
+  },
+  "plan_name": "css-animations-library",
+  "task_sessions": {
+    "todo:1": {
+      "task_key": "todo:1",
+      "task_label": "1",
+      "task_title": "**Create `index.html` skeleton**",
+      "session_id": "opencode:ses_161f255ddffe9jAMxL3KYFcW7h",
+      "agent": "general",
+      "updated_at": "2026-06-06T17:49:56.895Z",
+      "started_at": "2026-06-06T17:49:37.766Z",
+      "status": "completed",
+      "ended_at": "2026-06-06T17:49:56.894Z",
+      "elapsed_ms": 19128
+    },
+    "todo:2": {
+      "task_key": "todo:2",
+      "task_label": "2",
+      "task_title": "**Create `styles.css` base**",
+      "session_id": "opencode:ses_161f1542effeILaKJ8Fpf4hCin",
+      "agent": "Sisyphus-Junior",
+      "category": "visual-engineering",
+      "updated_at": "2026-06-06T17:51:17.220Z",
+      "started_at": "2026-06-06T17:51:07.059Z",
+      "status": "completed",
+      "ended_at": "2026-06-06T17:51:17.219Z",
+      "elapsed_ms": 10160
+    },
+    "todo:3": {
+      "task_key": "todo:3",
+      "task_label": "3",
+      "task_title": "**Cursor Drag animation**",
+      "session_id": "opencode:ses_161f03040ffeZ19UOBjAj9Vgfd",
+      "agent": "Sisyphus-Junior",
+      "category": "visual-engineering",
+      "updated_at": "2026-06-06T17:52:16.775Z",
+      "started_at": "2026-06-06T17:52:06.136Z",
+      "status": "completed",
+      "ended_at": "2026-06-06T17:52:16.775Z",
+      "elapsed_ms": 10639
+    },
+    "todo:10": {
+      "task_key": "todo:10",
+      "task_label": "10",
+      "task_title": "**Typing Effect animation**",
+      "session_id": "opencode:ses_161ee336affeIEz1s6EK1fwLEu",
+      "agent": "Sisyphus-Junior",
+      "category": "visual-engineering",
+      "updated_at": "2026-06-06T17:54:37.210Z",
+      "started_at": "2026-06-06T17:54:23.360Z",
+      "status": "completed",
+      "ended_at": "2026-06-06T17:54:37.210Z",
+      "elapsed_ms": 13850
+    },
+    "todo:16": {
+      "task_key": "todo:16",
+      "task_label": "16",
+      "task_title": "**Intersection Observer for mobile scroll-into-view trigger**",
+      "session_id": "opencode:ses_161ec4d05ffeC3MnWAGywo1QbZ",
+      "agent": "Sisyphus-Junior",
+      "category": "unspecified-high",
+      "updated_at": "2026-06-06T17:57:33.443Z",
+      "started_at": "2026-06-06T17:57:17.083Z",
+      "status": "completed",
+      "ended_at": "2026-06-06T17:57:33.443Z",
+      "elapsed_ms": 16360
+    },
+    "todo:17": {
+      "task_key": "todo:17",
+      "task_label": "17",
+      "task_title": "**Accessibility: reduced-motion + focus-visible**",
+      "session_id": "opencode:ses_161ea76ebffeEs1PFTcmLjSZdH",
+      "agent": "Sisyphus-Junior",
+      "category": "unspecified-high",
+      "updated_at": "2026-06-06T18:00:13.931Z",
+      "started_at": "2026-06-06T17:59:58.113Z",
+      "status": "completed",
+      "ended_at": "2026-06-06T18:00:13.931Z",
+      "elapsed_ms": 15818
+    },
+    "todo:18": {
+      "task_key": "todo:18",
+      "task_label": "18",
+      "task_title": "**Footer polish + final cross-check**",
+      "session_id": "opencode:ses_161e780eaffemDc3a18jcKqSVC",
+      "agent": "Sisyphus-Junior",
+      "category": "visual-engineering",
+      "updated_at": "2026-06-06T18:01:49.722Z",
+      "started_at": "2026-06-06T18:01:41.580Z",
+      "status": "completed",
+      "ended_at": "2026-06-06T18:01:49.722Z",
+      "elapsed_ms": 8142
+    },
+    "final-wave:f1": {
+      "task_key": "final-wave:f1",
+      "task_label": "F1",
+      "task_title": "**Plan Compliance Audit — `oracle`**",
+      "session_id": "opencode:ses_161e6a87dffeWqk80DIT6teio3",
+      "agent": "oracle",
+      "updated_at": "2026-06-06T18:22:43.414Z",
+      "started_at": "2026-06-06T18:22:43.414Z",
+      "status": "running"
+    }
+  },
+  "agent": "atlas",
+  "ended_at": "2026-06-06T18:50:50.614Z",
+  "elapsed_ms": 3764333
+}

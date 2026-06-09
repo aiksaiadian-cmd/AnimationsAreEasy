@@ -1,0 +1,1047 @@
+/* ============================================================
+   AnimationsAreEasy — Base Stylesheet
+   Do NOT add @keyframes here; they go in Tasks 3-15.
+   ============================================================ */
+
+/* ---- Reset ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---- Custom Properties ---- */
+:root {
+  --bg: #fafafa;
+  --text: #1a1a2e;
+  --text-light: #888;
+  --cell-bg: #ffffff;
+  --cell-border: #e0e0e0;
+  --cell-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --cell-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.1);
+  --accent: #4361ee;
+  --accent-light: #6c83f5;
+  --accent-dark: #3451d1;
+  --preview-bg: #f0f0f5;
+  --radius: 12px;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ---- Base ---- */
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Header ---- */
+header {
+  text-align: center;
+  padding: 3rem 1rem 2rem;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+header p {
+  color: var(--text-light);
+  font-size: 1.1rem;
+  margin-top: 0.5rem;
+}
+
+/* ---- Grid ---- */
+.grid {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 481px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 769px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1025px) {
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ---- Cell ---- */
+.cell {
+  background: var(--cell-bg);
+  border: 1px solid var(--cell-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--cell-shadow);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.cell:hover,
+.cell.is-visible,
+.cell:focus-visible {
+  box-shadow: var(--cell-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.cell:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.cell:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ---- Preview Frame ---- */
+.preview {
+  aspect-ratio: 1 / 1;
+  background: var(--preview-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Center direct children inside the preview */
+.preview > * {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- Figcaption ---- */
+figcaption {
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: center;
+  color: var(--text);
+}
+
+/* ---- Footer ---- */
+footer {
+  margin-top: auto;
+  padding: 2rem;
+  border-top: 1px solid var(--cell-border);
+  text-align: center;
+  color: var(--text-light);
+  font-size: 0.85rem;
+}
+
+footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* ============================================================
+   Animation: Cursor Drag
+   ============================================================ */
+
+/* Drag card - horizontal card shape */
+.cell[data-animation="cursor-drag"] .drag-card {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  width: 80px;
+  height: 50px;
+  margin-left: -40px;
+  margin-top: -25px;
+  background: #fff;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--accent);
+  z-index: 1;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Cursor elements positioning */
+.cell[data-animation="cursor-drag"] .cursor-pointer,
+.cell[data-animation="cursor-drag"] .cursor-grab {
+  position: absolute;
+  left: 38%;
+  font-size: 2rem;
+  color: var(--text);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.cell[data-animation="cursor-drag"] .cursor-pointer {
+  bottom: 42%;
+}
+
+.cell[data-animation="cursor-drag"] .cursor-grab {
+  bottom: 42%;
+  opacity: 0;
+}
+
+/* Hover triggers - infinite loop */
+.cell[data-animation="cursor-drag"]:hover .cursor-pointer,
+.cell[data-animation="cursor-drag"].is-visible .cursor-pointer,
+.cell[data-animation="cursor-drag"]:focus-visible .cursor-pointer {
+  animation: cursorDragPointer 3s ease-in-out infinite;
+}
+
+.cell[data-animation="cursor-drag"]:hover .cursor-grab,
+.cell[data-animation="cursor-drag"].is-visible .cursor-grab,
+.cell[data-animation="cursor-drag"]:focus-visible .cursor-grab {
+  animation: cursorDragGrab 3s ease-in-out infinite;
+}
+
+.cell[data-animation="cursor-drag"]:hover .drag-card,
+.cell[data-animation="cursor-drag"].is-visible .drag-card,
+.cell[data-animation="cursor-drag"]:focus-visible .drag-card {
+  animation: dragCardDrag 3s ease-in-out infinite;
+}
+
+/* Pointer: enters from bottom, reaches card, fades out */
+@keyframes cursorDragPointer {
+  0% {
+    transform: translate(0, 40px);
+    opacity: 0;
+  }
+  12% {
+    transform: translate(0, 15px);
+    opacity: 1;
+  }
+  22% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  27% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+}
+
+/* Grab: appears at card, drags up, fades out */
+@keyframes cursorDragGrab {
+  0%, 22% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  24% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  27% {
+    transform: translate(0, -5px);
+    opacity: 1;
+  }
+  55% {
+    transform: translate(0, -50px);
+    opacity: 1;
+  }
+  65% {
+    transform: translate(0, -50px);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(0, -50px);
+    opacity: 0;
+  }
+}
+
+/* Card: stays still until grabbed, then moves up with grab */
+@keyframes dragCardDrag {
+  0%, 24% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  27% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+  55% {
+    transform: translateY(-50px);
+    opacity: 1;
+  }
+  65% {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   Animation: Card Deck (Slide-Down-Off-Deck)
+   ============================================================ */
+
+/* Base card styles */
+.cell[data-animation="card-deck"] .deck-card {
+  position: absolute;
+  width: 60px;
+  height: 80px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  left: 50%;
+  margin-left: -30px;
+  backface-visibility: hidden;
+  top: 30%;
+  animation-duration: 12s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-play-state: paused;
+}
+
+/* Stack positions (base / default) — 20px vertical gap between cards */
+.cell[data-animation="card-deck"] .card-1 {
+  transform: translateY(-30px);
+  z-index: 10;
+  background: #e8f0fe;
+  color: #4361ee;
+  border: 2px solid #4361ee;
+  animation-name: cardDeck1;
+}
+
+.cell[data-animation="card-deck"] .card-2 {
+  transform: translateY(-10px);
+  z-index: 5;
+  background: #fce8e8;
+  color: #e63946;
+  border: 2px solid #e63946;
+  animation-name: cardDeck2;
+}
+
+.cell[data-animation="card-deck"] .card-3 {
+  transform: translateY(10px);
+  z-index: 2;
+  background: #e8fce8;
+  color: #2d6a4f;
+  border: 2px solid #2d6a4f;
+  animation-name: cardDeck3;
+}
+
+.cell[data-animation="card-deck"] .card-4 {
+  transform: translateY(30px);
+  z-index: 1;
+  background: #fef3e2;
+  color: #e07b39;
+  border: 2px solid #e07b39;
+  animation-name: cardDeck4;
+}
+
+/* Hover triggers — animation-play-state to start/stop the cycle */
+.cell[data-animation="card-deck"]:hover .deck-card,
+.cell[data-animation="card-deck"].is-visible .deck-card,
+.cell[data-animation="card-deck"]:focus-visible .deck-card {
+  animation-play-state: running;
+}
+
+/* Card 1: front → off-deck → bottom → third → second → front */
+@keyframes cardDeck1 {
+  0%      { transform: translateY(-30px); z-index: 10; }
+  14%     { transform: translateY(90px);  z-index: 10; }
+  14.01%  { transform: translateY(90px);  z-index: 0; }
+  25%     { transform: translateY(30px);  z-index: 0; }
+  37%     { transform: translateY(10px);  z-index: 2; }
+  50%     { transform: translateY(-10px); z-index: 5; }
+  62%     { transform: translateY(-30px); z-index: 10; }
+  100%    { transform: translateY(-30px); z-index: 10; }
+}
+
+/* Card 2: second → front → off-deck → bottom → third → second */
+@keyframes cardDeck2 {
+  0%      { transform: translateY(-10px); z-index: 5; }
+  12%     { transform: translateY(-30px); z-index: 10; }
+  24%     { transform: translateY(90px);  z-index: 10; }
+  24.01%  { transform: translateY(90px);  z-index: 0; }
+  37%     { transform: translateY(30px);  z-index: 0; }
+  50%     { transform: translateY(10px);  z-index: 2; }
+  62%     { transform: translateY(-10px); z-index: 5; }
+  100%    { transform: translateY(-10px); z-index: 5; }
+}
+
+/* Card 3: third → second → front → off-deck → bottom → third */
+@keyframes cardDeck3 {
+  0%      { transform: translateY(10px);  z-index: 2; }
+  12%     { transform: translateY(-10px); z-index: 5; }
+  24%     { transform: translateY(-30px); z-index: 10; }
+  37%     { transform: translateY(90px);  z-index: 10; }
+  37.01%  { transform: translateY(90px);  z-index: 0; }
+  50%     { transform: translateY(30px);  z-index: 0; }
+  62%     { transform: translateY(10px);  z-index: 2; }
+  100%    { transform: translateY(10px);  z-index: 2; }
+}
+
+/* Card 4: bottom → third → second → front → off-deck → bottom */
+@keyframes cardDeck4 {
+  0%      { transform: translateY(30px);  z-index: 1; }
+  12%     { transform: translateY(10px);  z-index: 2; }
+  24%     { transform: translateY(-10px); z-index: 5; }
+  37%     { transform: translateY(-30px); z-index: 10; }
+  50%     { transform: translateY(90px);  z-index: 10; }
+  50.01%  { transform: translateY(90px);  z-index: 0; }
+  62%     { transform: translateY(30px);  z-index: 0; }
+  100%    { transform: translateY(30px);  z-index: 1; }
+}
+
+/* ============================================================
+   Animation: Emoji Spiral
+   ============================================================ */
+
+/* Spiral track fills the preview container */
+.cell[data-animation="emoji-spiral"] .spiral-track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Base emoji styling — hidden by default, centered via absolute positioning */
+.cell[data-animation="emoji-spiral"] .spiral-emoji {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: 1.5rem;
+  opacity: 0;
+  transform: translate(var(--final-x), var(--final-y)) scale(0);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* Per-emoji final positions & outward start offsets */
+.cell[data-animation="emoji-spiral"] .emoji-1 { --final-x: -50px;  --final-y: -50px;  --start-x: -140px; --start-y: -140px; --final-scale: 1; }
+.cell[data-animation="emoji-spiral"] .emoji-2 { --final-x: 50px;   --final-y: -50px;  --start-x: 140px;  --start-y: -140px; --final-scale: 1; }
+.cell[data-animation="emoji-spiral"] .emoji-3 { --final-x: 60px;   --final-y: 0;       --start-x: 150px;  --start-y: 0;      --final-scale: 1; }
+.cell[data-animation="emoji-spiral"] .emoji-4 { --final-x: 50px;   --final-y: 50px;   --start-x: 140px;  --start-y: 140px;  --final-scale: 1; }
+.cell[data-animation="emoji-spiral"] .emoji-5 { --final-x: 0;      --final-y: 60px;   --start-x: 0;      --start-y: 150px;  --final-scale: 1; }
+.cell[data-animation="emoji-spiral"] .emoji-6 { --final-x: -50px;  --final-y: 50px;   --start-x: -140px; --start-y: 140px;  --final-scale: 1; }
+.cell[data-animation="emoji-spiral"] .emoji-7 { --final-x: -60px;  --final-y: 0;       --start-x: -150px; --start-y: 0;      --final-scale: 1; }
+.cell[data-animation="emoji-spiral"] .emoji-8 { --final-x: 0;      --final-y: 0;       --start-x: 0;      --start-y: -120px; --final-scale: 1.3; }
+
+/* Triple-trigger: hover, .is-visible, focus-visible — run animation */
+.cell[data-animation="emoji-spiral"]:hover .spiral-emoji,
+.cell[data-animation="emoji-spiral"].is-visible .spiral-emoji,
+.cell[data-animation="emoji-spiral"]:focus-visible .spiral-emoji {
+  animation: spiralIn 3s ease-in-out infinite;
+}
+
+/* Staggered delays — clockwise spiral from outer → inner */
+.cell[data-animation="emoji-spiral"]:hover .emoji-1,
+.cell[data-animation="emoji-spiral"].is-visible .emoji-1,
+.cell[data-animation="emoji-spiral"]:focus-visible .emoji-1 { animation-delay: 0s; }
+
+.cell[data-animation="emoji-spiral"]:hover .emoji-2,
+.cell[data-animation="emoji-spiral"].is-visible .emoji-2,
+.cell[data-animation="emoji-spiral"]:focus-visible .emoji-2 { animation-delay: 0.15s; }
+
+.cell[data-animation="emoji-spiral"]:hover .emoji-3,
+.cell[data-animation="emoji-spiral"].is-visible .emoji-3,
+.cell[data-animation="emoji-spiral"]:focus-visible .emoji-3 { animation-delay: 0.3s; }
+
+.cell[data-animation="emoji-spiral"]:hover .emoji-4,
+.cell[data-animation="emoji-spiral"].is-visible .emoji-4,
+.cell[data-animation="emoji-spiral"]:focus-visible .emoji-4 { animation-delay: 0.45s; }
+
+.cell[data-animation="emoji-spiral"]:hover .emoji-5,
+.cell[data-animation="emoji-spiral"].is-visible .emoji-5,
+.cell[data-animation="emoji-spiral"]:focus-visible .emoji-5 { animation-delay: 0.6s; }
+
+.cell[data-animation="emoji-spiral"]:hover .emoji-6,
+.cell[data-animation="emoji-spiral"].is-visible .emoji-6,
+.cell[data-animation="emoji-spiral"]:focus-visible .emoji-6 { animation-delay: 0.75s; }
+
+.cell[data-animation="emoji-spiral"]:hover .emoji-7,
+.cell[data-animation="emoji-spiral"].is-visible .emoji-7,
+.cell[data-animation="emoji-spiral"]:focus-visible .emoji-7 { animation-delay: 0.9s; }
+
+.cell[data-animation="emoji-spiral"]:hover .emoji-8,
+.cell[data-animation="emoji-spiral"].is-visible .emoji-8,
+.cell[data-animation="emoji-spiral"]:focus-visible .emoji-8 { animation-delay: 1.05s; }
+
+@keyframes spiralIn {
+  0% {
+    transform: translate(var(--start-x), var(--start-y)) scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: translate(var(--final-x), var(--final-y)) scale(var(--final-scale, 1));
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--final-x), var(--final-y)) scale(var(--final-scale, 1));
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   Animation: Pulse / Ripple
+   ============================================================ */
+
+/* Center the ripple origin */
+.cell[data-animation="pulse-ripple"] .ripple-origin {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: var(--accent);
+  border-radius: 50%;
+  z-index: 2;
+}
+
+/* Ripple rings — hidden initially, expand on hover */
+.cell[data-animation="pulse-ripple"] .ripple-ring {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Hover trigger for origin pulse */
+.cell[data-animation="pulse-ripple"]:hover .ripple-origin,
+.cell[data-animation="pulse-ripple"].is-visible .ripple-origin,
+.cell[data-animation="pulse-ripple"]:focus-visible .ripple-origin {
+  animation: pulseCenter 2s ease-in-out infinite;
+}
+
+/* Hover triggers for rings — staggered delays */
+.cell[data-animation="pulse-ripple"]:hover .ripple-ring.ring-1,
+.cell[data-animation="pulse-ripple"].is-visible .ripple-ring.ring-1,
+.cell[data-animation="pulse-ripple"]:focus-visible .ripple-ring.ring-1 {
+  animation: rippleExpand 2s ease-out infinite;
+  animation-delay: 0s;
+}
+
+.cell[data-animation="pulse-ripple"]:hover .ripple-ring.ring-2,
+.cell[data-animation="pulse-ripple"].is-visible .ripple-ring.ring-2,
+.cell[data-animation="pulse-ripple"]:focus-visible .ripple-ring.ring-2 {
+  animation: rippleExpand 2s ease-out infinite;
+  animation-delay: 0.3s;
+}
+
+.cell[data-animation="pulse-ripple"]:hover .ripple-ring.ring-3,
+.cell[data-animation="pulse-ripple"].is-visible .ripple-ring.ring-3,
+.cell[data-animation="pulse-ripple"]:focus-visible .ripple-ring.ring-3 {
+  animation: rippleExpand 2s ease-out infinite;
+  animation-delay: 0.6s;
+}
+
+@keyframes pulseCenter {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 0.7;
+  }
+}
+
+@keyframes rippleExpand {
+  0% {
+    transform: scale(0.2);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   Animation: Shake / Nudge
+   ============================================================ */
+
+.cell[data-animation="shake-nudge"] .shake-box {
+  width: 80px;
+  height: 80px;
+  background: var(--preview-bg);
+  border: 3px solid var(--cell-border);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  color: var(--text);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.cell[data-animation="shake-nudge"]:hover .shake-box,
+.cell[data-animation="shake-nudge"].is-visible .shake-box,
+.cell[data-animation="shake-nudge"]:focus-visible .shake-box {
+  animation: shake 0.6s ease-in-out;
+  background-color: #fee2e2;
+  border-color: #ef4444;
+}
+
+@keyframes shake {
+  0%   { transform: translateX(0); }
+  10%  { transform: translateX(-8px); }
+  20%  { transform: translateX(8px); }
+  30%  { transform: translateX(-6px); }
+  40%  { transform: translateX(6px); }
+  50%  { transform: translateX(-4px); }
+  60%  { transform: translateX(4px); }
+  70%  { transform: translateX(-2px); }
+  80%  { transform: translateX(2px); }
+  90%  { transform: translateX(-1px); }
+  100% { transform: translateX(0); }
+}
+
+/* ============================================================
+   Animation: Loading Spinner
+   ============================================================ */
+
+.cell[data-animation="loading-spinner"] .spinner-ring {
+  width: 64px;
+  height: 64px;
+  border: 5px solid var(--cell-border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  position: absolute;
+}
+
+.cell[data-animation="loading-spinner"] .ph-circle-notch {
+  font-size: 1.5rem;
+  color: var(--accent);
+  z-index: 1;
+}
+
+.cell[data-animation="loading-spinner"]:hover .spinner-ring,
+.cell[data-animation="loading-spinner"].is-visible .spinner-ring,
+.cell[data-animation="loading-spinner"]:focus-visible .spinner-ring {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   Animation: Skeleton Shimmer
+   ============================================================ */
+
+.cell[data-animation="skeleton-shimmer"] .skeleton-avatar {
+  width: 48px;
+  height: 48px;
+  background: #e0e0e0;
+  border-radius: 50%;
+  position: absolute;
+  top: 20%;
+  left: 15%;
+}
+
+.cell[data-animation="skeleton-shimmer"] .skeleton-line {
+  height: 12px;
+  background: #e0e0e0;
+  border-radius: 6px;
+  position: absolute;
+  left: calc(15% + 60px);
+}
+
+.cell[data-animation="skeleton-shimmer"] .skeleton-line.line-1 {
+  width: 60%;
+  top: 25%;
+}
+
+.cell[data-animation="skeleton-shimmer"] .skeleton-line.line-2 {
+  width: 45%;
+  top: calc(25% + 20px);
+}
+
+.cell[data-animation="skeleton-shimmer"] .skeleton-line.line-3 {
+  width: 30%;
+  top: calc(25% + 40px);
+}
+
+/* Shimmer overlay pseudo-element */
+.cell[data-animation="skeleton-shimmer"] .preview::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.6) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.cell[data-animation="skeleton-shimmer"]:hover .preview::after,
+.cell[data-animation="skeleton-shimmer"].is-visible .preview::after,
+.cell[data-animation="skeleton-shimmer"]:focus-visible .preview::after {
+  opacity: 1;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ============================================================
+   Animation: Floating / Bobbing
+   ============================================================ */
+
+.cell[data-animation="floating-bobbing"] .float-object {
+  width: 64px;
+  height: 64px;
+  background: var(--accent-light);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: white;
+  z-index: 2;
+  box-shadow: 0 4px 16px rgba(67, 97, 238, 0.3);
+}
+
+.cell[data-animation="floating-bobbing"] .float-shadow {
+  position: absolute;
+  bottom: 20%;
+  width: 48px;
+  height: 12px;
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.cell[data-animation="floating-bobbing"]:hover .float-object,
+.cell[data-animation="floating-bobbing"].is-visible .float-object,
+.cell[data-animation="floating-bobbing"]:focus-visible .float-object {
+  animation: float 2.5s ease-in-out infinite;
+}
+
+.cell[data-animation="floating-bobbing"]:hover .float-shadow,
+.cell[data-animation="floating-bobbing"].is-visible .float-shadow,
+.cell[data-animation="floating-bobbing"]:focus-visible .float-shadow {
+  animation: shadowPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(2deg);
+  }
+}
+
+@keyframes shadowPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(0.6);
+    opacity: 0.1;
+  }
+}
+
+
+/* ============================================================
+   Animation: Typing Effect
+   ============================================================ */
+
+.cell[data-animation="typing-effect"] .preview {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 20px;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.cell[data-animation="typing-effect"] .typing-wrapper {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+  border-right: 3px solid var(--accent);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.cell[data-animation="typing-effect"] .typing-text {
+  display: inline;
+}
+
+.cell[data-animation="typing-effect"]:hover .typing-wrapper,
+.cell[data-animation="typing-effect"].is-visible .typing-wrapper,
+.cell[data-animation="typing-effect"]:focus-visible .typing-wrapper {
+  animation: typing 6.75s steps(27) infinite, blink 0.5s step-end infinite;
+}
+
+@keyframes typing {
+  0%   { width: 0; }
+  33.33% { width: 9ch; }
+  55.55% { width: 9ch; }
+  88.88% { width: 0; }
+  100%  { width: 0; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+/* ============================================================
+   Animation: 3D Card Flip
+   ============================================================ */
+
+.cell[data-animation="card-flip"] .flip-card {
+  width: 120px;
+  height: 120px;
+  perspective: 600px;
+}
+
+.cell[data-animation="card-flip"] .flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s ease-in-out;
+  transform-style: preserve-3d;
+}
+
+.cell[data-animation="card-flip"] .flip-front,
+.cell[data-animation="card-flip"] .flip-back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  border-radius: 12px;
+  backface-visibility: hidden;
+}
+
+.cell[data-animation="card-flip"] .flip-front {
+  background: var(--accent);
+  color: white;
+}
+
+.cell[data-animation="card-flip"] .flip-back {
+  background: #10b981;
+  color: white;
+  transform: rotateY(180deg);
+}
+
+.cell[data-animation="card-flip"]:hover .flip-card-inner,
+.cell[data-animation="card-flip"].is-visible .flip-card-inner,
+.cell[data-animation="card-flip"]:focus-visible .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+/* ============================================================
+   Animation: Glow / Pulse Button
+   ============================================================ */
+
+.cell[data-animation="glow-button"] .glow-btn {
+  padding: 12px 28px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 0 5px var(--accent);
+  transition: transform 0.3s ease;
+}
+
+.cell[data-animation="glow-button"] .glow-btn i {
+  font-size: 1.2rem;
+}
+
+.cell[data-animation="glow-button"]:hover .glow-btn,
+.cell[data-animation="glow-button"].is-visible .glow-btn,
+.cell[data-animation="glow-button"]:focus-visible .glow-btn {
+  animation: glowPulse 1.5s ease-in-out infinite;
+  transform: scale(1.05);
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 5px var(--accent), 0 0 10px rgba(67, 97, 238, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 20px var(--accent), 0 0 40px rgba(67, 97, 238, 0.5);
+  }
+}
+
+/* ============================================================
+   Animation: Swipe Reveal
+   ============================================================ */
+
+.cell[data-animation="swipe-reveal"] .swipe-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.cell[data-animation="swipe-reveal"] .swipe-text {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: 4px;
+  z-index: 1;
+}
+
+.cell[data-animation="swipe-reveal"] .swipe-mask {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  z-index: 2;
+  transform: translateX(0);
+}
+
+.cell[data-animation="swipe-reveal"]:hover .swipe-mask,
+.cell[data-animation="swipe-reveal"].is-visible .swipe-mask,
+.cell[data-animation="swipe-reveal"]:focus-visible .swipe-mask {
+  animation: swipeReveal 3s ease-in-out infinite;
+}
+
+@keyframes swipeReveal {
+  0%   { transform: translateX(-100%); }
+  30%  { transform: translateX(0); }
+  45%  { transform: translateX(0); }
+  75%  { transform: translateX(-100%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* ============================================================
+   Animation: Bounce / Elastic
+   ============================================================ */
+
+.cell[data-animation="bounce-elastic"] .bounce-ball {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, var(--accent-light), var(--accent));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: white;
+  box-shadow: 0 8px 24px rgba(67, 97, 238, 0.4);
+  position: absolute;
+  bottom: 10%;
+}
+
+.cell[data-animation="bounce-elastic"] .preview {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.cell[data-animation="bounce-elastic"]:hover .bounce-ball,
+.cell[data-animation="bounce-elastic"].is-visible .bounce-ball,
+.cell[data-animation="bounce-elastic"]:focus-visible .bounce-ball {
+  animation: bounce 2s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+}
+
+@keyframes bounce {
+  0%   { transform: translateY(0); }
+  15%  { transform: translateY(-40px); }
+  30%  { transform: translateY(0); }
+  40%  { transform: translateY(-20px); }
+  50%  { transform: translateY(0); }
+  100% { transform: translateY(0); }
+}
+
+/* ============================================================
+   Animation: Gradient Flow
+   ============================================================ */
+
+.cell[data-animation="gradient-flow"] .preview {
+  background: linear-gradient(135deg, #4361ee, #7209b7, #f72585);
+  background-size: 200% 200%;
+}
+
+.cell[data-animation="gradient-flow"] .gradient-icon {
+  font-size: 2.5rem;
+  color: white;
+  z-index: 1;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+.cell[data-animation="gradient-flow"]:hover .preview,
+.cell[data-animation="gradient-flow"].is-visible .preview,
+.cell[data-animation="gradient-flow"]:focus-visible .preview {
+  animation: gradientFlow 4s ease-in-out infinite;
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  25% { background-position: 100% 50%; }
+  50% { background-position: 0% 50%; }
+  75% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ============================================================
+   Accessibility: Reduced Motion
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    animation-fill-mode: forwards !important;
+  }
+
+  .cell:hover,
+  .cell.is-visible,
+  .cell:focus-visible {
+    transform: none !important;
+  }
+}
