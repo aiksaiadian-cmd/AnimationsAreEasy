@@ -90,7 +90,7 @@ Complex UI interactions don't need JavaScript. Every animation in this library i
 
 ```bash
 # 1. Clone it
-git clone https://github.com/YOUR_USERNAME/AnimationsAreEasy.git
+git clone https://github.com/aiksaiadian-cmd/AnimationsAreEasy.git
 
 # 2. Open it
 open index.html    # macOS
@@ -100,7 +100,7 @@ start index.html   # Windows
 # That's it. No npm install, no build step.
 ```
 
-Or just [open the GitHub Pages site](https://YOUR_USERNAME.github.io/AnimationsAreEasy/) ✨
+Or just [open the GitHub Pages site](https://aiksaiadian-cmd.github.io/AnimationsAreEasy/) ✨
 
 ## 🏗️ Project Structure
 
